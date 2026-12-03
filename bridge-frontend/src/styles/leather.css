@@ -1,0 +1,105 @@
+.leather-canvas {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' seed='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.035 0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+  background-attachment: fixed;
+}
+
+.leather-chassis {
+  background-color: #151619;
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 30%, rgba(0,0,0,0.08) 60%, rgba(0,0,0,0.36) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.035' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' seed='9' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' surfaceScale='2.6' diffuseConstant='1.05' lighting-color='%23ffffff' result='l'><feDistantLight azimuth='118' elevation='56'/></feDiffuseLighting><feColorMatrix in='l' type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.62 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+    linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(0,0,0,0.22) 100%);
+  background-blend-mode: soft-light, overlay, soft-light, normal;
+  background-size: auto, 180px 180px, 200px 200px, auto;
+  border-color: rgba(0, 0, 0, 0.85);
+  box-shadow:
+    rgba(255, 255, 255, 0.18) 0px 1px 0px inset,
+    rgba(0, 0, 0, 0.9) 0px -2px 4px inset,
+    rgba(255, 255, 255, 0.045) 0px 0px 0px 1px inset,
+    rgba(0, 0, 0, 0.92) 0px 24px 50px -12px,
+    rgba(0, 0, 0, 0.7) 0px 10px 22px -8px;
+  outline: rgba(255, 255, 255, 0.22) dashed 1px;
+  outline-offset: -7px;
+}
+
+.leather-field {
+  background-color: #0e0f12;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(0,0,0,0.26) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.035' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' seed='9' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' surfaceScale='2.6' diffuseConstant='1.05' lighting-color='%23ffffff' result='l'><feDistantLight azimuth='118' elevation='56'/></feDiffuseLighting><feColorMatrix in='l' type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.62 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  background-blend-mode: soft-light, overlay, soft-light;
+  background-size: auto, 180px 180px, 200px 200px;
+  border-color: rgba(255, 255, 255, 0.055);
+  box-shadow:
+    rgba(0, 0, 0, 0.95) 0px 2px 6px inset,
+    rgba(255, 255, 255, 0.035) 0px 0px 0px 1px inset,
+    rgba(255, 255, 255, 0.05) 0px 1px 0px;
+}
+
+.leather-field:focus-within {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    rgba(0, 0, 0, 0.95) 0px 2px 6px inset,
+    rgba(255, 255, 255, 0.12) 0px 0px 0px 1px inset,
+    rgba(255, 255, 255, 0.05) 0px 1px 0px;
+}
+
+.leather-token {
+  background-image:
+    linear-gradient(rgb(43, 44, 49) 0%, rgb(29, 30, 34) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='p' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' seed='9' stitchTiles='stitch' result='n'/><feDiffuseLighting in='n' surfaceScale='2.6' diffuseConstant='1.05' lighting-color='%23ffffff' result='l'><feDistantLight azimuth='118' elevation='56'/></feDiffuseLighting><feColorMatrix in='l' type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.62 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+  background-blend-mode: normal, soft-light;
+  background-size: auto, 200px 200px;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    rgba(255, 255, 255, 0.22) 0px 1px 0px inset,
+    rgba(0, 0, 0, 0.5) 0px -1px 2px inset,
+    rgba(0, 0, 0, 0.5) 0px 2px 5px;
+  transition: filter 200ms ease;
+}
+
+.leather-token:hover {
+  filter: brightness(1.12);
+}
+
+.leather-switch {
+  background: radial-gradient(circle at 35% 30%, rgb(58, 59, 64) 0%, rgb(30, 31, 35) 60%, rgb(16, 17, 19) 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    rgba(255, 255, 255, 0.35) 0px 1px 1px inset,
+    rgba(0, 0, 0, 0.65) 0px 3px 8px,
+    rgb(15, 16, 18) 0px 0px 0px 2px;
+  transition: filter 200ms ease;
+}
+
+.leather-switch:hover {
+  filter: brightness(1.12);
+}
+
+.leather-summary {
+  background: linear-gradient(rgba(16, 17, 19, 0.75) 0%, rgba(11, 12, 14, 0.85) 100%);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    rgba(0, 0, 0, 0.5) 0px 1px 3px inset,
+    rgba(255, 255, 255, 0.04) 0px 1px 0px;
+}
+
+.leather-cta {
+  background:
+    linear-gradient(rgb(255, 255, 255) 0%, rgb(226, 228, 232) 45%, rgb(200, 203, 208) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(0, 0, 0, 0.04) 2px, rgba(255, 255, 255, 0.03) 4px);
+  box-shadow:
+    rgb(255, 255, 255) 0px 1px 1px inset,
+    rgba(0, 0, 0, 0.25) 0px -2px 3px inset,
+    rgba(0, 0, 0, 0.55) 0px 8px 20px -4px,
+    rgba(255, 255, 255, 0.35) 0px 0px 0px 1px;
+  outline: rgba(40, 42, 48, 0.28) dashed 1px;
+  outline-offset: -4px;
+  transition: filter 200ms ease;
+}
+
+.leather-cta:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
