@@ -1,5 +1,8 @@
 # EVM Bridge
 
+> ### 🚀 Live Demo
+> **[Open the EVM Bridge app →](https://evm-bridge-complete-mfuu.vercel.app/)**
+
 A small cross-chain bridge project that moves test tokens between two EVM
 networks: **Ethereum Sepolia** and **Celo Sepolia**.
 
@@ -7,6 +10,24 @@ You can think of it as a transfer desk between two chains. A user drops tokens
 on one side, and the system arranges for the matching tokens to appear on the
 other side. This is a learning / prototype project built on test networks — it
 is not audited and should not be used with real funds.
+
+---
+
+## Preview
+
+<p align="center">
+  <img src="docs/screenshots/bridge-amount.png" alt="EVM Bridge interface with an amount entered" width="720" />
+</p>
+
+<p align="center">
+  <em>The bridge screen, showing the selected tokens, exchange rate, and estimated time.</em>
+</p>
+
+| Wallet connection | Mobile view |
+| :---: | :---: |
+| <img src="docs/screenshots/bridge-wallet-connect.png" alt="Connect wallet dialog" width="460" /> | <img src="docs/screenshots/bridge-mobile.png" alt="EVM Bridge on mobile" width="230" /> |
+
+---
 
 The project has three parts:
 
@@ -127,6 +148,8 @@ The backend uses:
 
 A React + TypeScript app built with Vite and styled with Tailwind CSS.
 
+**Deployed app:** <https://evm-bridge-complete-mfuu.vercel.app/>
+
 It provides:
 
 - Wallet connection (via **wagmi** / **viem**, using the browser's injected
@@ -155,8 +178,10 @@ EVM_Bridge/
 │       ├── indexer.ts
 │       ├── abi.ts
 │       └── transaction.schema.ts
-└── bridge-frontend/           # React + Vite bridge UI
-    └── src/
+├── bridge-frontend/           # React + Vite bridge UI
+│   └── src/
+└── docs/
+    └── screenshots/           # Images used in this README
 ```
 
 ---
