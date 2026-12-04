@@ -2,26 +2,28 @@ import { useEffect, useState } from 'react';
 import {
   RATE,
   TOKEN_META,
-  USD_PRICE,
   type BridgeState,
   type Token,
 } from '../lib/bridge';
+import { useApproveToken } from './useApproveToken';
+import { redeemOnCelo } from '../api/api';
+import { useAccount } from 'wagmi';
 
 export function useBridge() {
-  const [fromToken, setFromToken] = useState<Token>('ETH');
-  const [toToken, setToToken] = useState<Token>('WETH');
-  const [amount, setAmountState] = useState('12.50');
+  const [fromToken, setFromToken] = useState<Token>('CORN');
+  const [toToken, setToToken] = useState<Token>('CCORN');
+  const [amount, setAmountState] = useState<string>('');
   const [bridgeState, setBridgeState] = useState<BridgeState>('idle');
+
+  const [isCelo, setIsCelo] = useState<boolean>(false);
 
   const numericAmount = Number.parseFloat(amount) || 0;
   const rate = RATE[fromToken];
   const toAmount = numericAmount * rate;
 
-  useEffect(() => {
-    if (bridgeState !== 'pending') return;
-    const timer = window.setTimeout(() => setBridgeState('done'), 1400);
-    return () => window.clearTimeout(timer);
-  }, [bridgeState]);
+  const { approve, isPending, isConfirming, isSuccess, error } = useApproveToken(isCelo);
+  const { address } = useAccount();
+
 
   const setAmount = (value: string) => {
     setAmountState(value);
@@ -31,17 +33,32 @@ export function useBridge() {
   const swapTokens = () => {
     setFromToken(toToken);
     setToToken(fromToken);
+    setIsCelo(!isCelo);
     setBridgeState('idle');
   };
 
-  const handleBridge = () => {
-    if (numericAmount <= 0) return;
-    if (bridgeState === 'done') {
-      setBridgeState('idle');
-      return;
-    }
-    setBridgeState('pending');
+  const handleBridge = async () => {
+    setBridgeState("pending");
+
+    approve(
+      import.meta.env.VITE_CONTRACT_OWNER_ADDRESS,
+      amount.toString()
+    );
   };
+
+  useEffect(() => {
+    if (!isSuccess) return;
+
+    const redeem = async () => {
+      const res = await redeemOnCelo(address, toAmount.toString());
+
+      if (res?.status === "success") {
+        setBridgeState("done");
+      }
+    };
+
+    redeem();
+  }, [isSuccess]);
 
   return {
     fromToken,
@@ -50,8 +67,6 @@ export function useBridge() {
     bridgeState,
     rate,
     toAmount,
-    fromUsd: numericAmount * USD_PRICE,
-    toUsd: toAmount * USD_PRICE,
     fromMeta: TOKEN_META[fromToken],
     toMeta: TOKEN_META[toToken],
     numericAmount,

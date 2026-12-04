@@ -10,7 +10,7 @@ import { ABI, type REEDEMTYPE } from './abi.js';
 
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
@@ -28,7 +28,7 @@ app.post("/api/v1/redeem/celo", async (req, res) => {
 
     const web3 = new Web3();
 
-    const logData = req?.body?.logs?.[0];
+    const logData = req?.body;
 
     try {
         if (logData) {
@@ -64,7 +64,7 @@ app.post("/api/v1/redeem/celo", async (req, res) => {
 app.post("/api/v1/redeem/eth", async (req, res) => {
 
     const web3 = new Web3();
-    const logData = req?.body?.logs?.[0];
+    const logData = req?.body;
 
     if (logData) {
         const decodedData = web3.eth.abi.decodeParameters(

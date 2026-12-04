@@ -5,10 +5,14 @@ import BridgeCard from './components/bridge/BridgeCard';
 import { WagmiProvider } from 'wagmi';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { config } from './configs/config';
+import { useApproveToken } from './hooks/useApproveToken';
 
 const client = new QueryClient()
 
 export default function App() {
+
+
+
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={client}>
@@ -18,6 +22,7 @@ export default function App() {
             <AmbientBackdrop />
             <div className="w-full max-w-[480px] relative z-10 flex flex-col gap-4">
               <BridgeCard />
+
             </div>
           </main>
           <Footer />

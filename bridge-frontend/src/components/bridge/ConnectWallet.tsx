@@ -46,7 +46,7 @@ export function ConnectWallet() {
   const [selectedConnector, setSelectedConnector] =
     useState<WalletConnector | null>(null);
   const [copied, setCopied] = useState(false);
-  const [balance] = useState(12.0);
+  const [balance] = useState("∞");
 
   const walletRef = useRef<HTMLDivElement>(null);
 
@@ -255,11 +255,10 @@ export function ConnectWallet() {
                       role="option"
                       aria-selected={selected}
                       onClick={() => setSelectedConnector(connector)}
-                      className={`leather-summary w-full flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all hover:border-outline-variant/50 ${
-                        selected
-                          ? 'border-tertiary-fixed/60 bg-tertiary-fixed/[0.06]'
-                          : ''
-                      }`}
+                      className={`leather-summary w-full flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all hover:border-outline-variant/50 ${selected
+                        ? 'border-tertiary-fixed/60 bg-tertiary-fixed/[0.06]'
+                        : ''
+                        }`}
                     >
                       <span className="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center flex-shrink-0">
                         <WalletLogo connector={connector} />
@@ -273,11 +272,10 @@ export function ConnectWallet() {
                         </span>
                       </span>
                       <span
-                        className={`w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 transition-colors ${
-                          selected
-                            ? 'bg-tertiary-fixed border-tertiary-fixed text-on-tertiary-fixed'
-                            : 'border-outline-variant/50 text-transparent'
-                        }`}
+                        className={`w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 transition-colors ${selected
+                          ? 'bg-tertiary-fixed border-tertiary-fixed text-on-tertiary-fixed'
+                          : 'border-outline-variant/50 text-transparent'
+                          }`}
                       >
                         <Check className="w-3 h-3" aria-hidden="true" />
                       </span>

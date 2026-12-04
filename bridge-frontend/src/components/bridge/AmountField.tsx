@@ -19,7 +19,7 @@ export default function AmountField({
   meta,
   amount,
   headerNote,
-  usd,
+
   onTokenClick,
   heavyBadge = false,
 }: AmountFieldProps) {
@@ -40,9 +40,7 @@ export default function AmountField({
           heavy={heavyBadge}
         />
       </div>
-      <div className="mt-2 text-outline font-label-code-sm text-[12px]">
-        ≈ {formatUsd(usd)} USD
-      </div>
+
     </div>
   );
 }

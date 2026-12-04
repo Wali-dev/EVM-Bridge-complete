@@ -5,7 +5,5 @@ import './styles/leather.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
-
   <App />
-
 )

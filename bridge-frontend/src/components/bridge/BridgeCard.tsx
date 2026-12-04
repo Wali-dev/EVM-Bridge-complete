@@ -4,6 +4,8 @@ import AmountField from './AmountField';
 import BridgeAction from './BridgeAction';
 import SwapButton from './SwapButton';
 import TransactionSummary from './TransactionSummary';
+import { useApproveToken } from '../../hooks/useApproveToken';
+
 
 export default function BridgeCard() {
   const {
@@ -13,8 +15,6 @@ export default function BridgeCard() {
     bridgeState,
     rate,
     toAmount,
-    fromUsd,
-    toUsd,
     fromMeta,
     toMeta,
     numericAmount,
@@ -22,6 +22,8 @@ export default function BridgeCard() {
     swapTokens,
     handleBridge,
   } = useBridge();
+
+
 
   return (
     <div className="leather-chassis border rounded-2xl p-6 sm:p-7 backdrop-blur-2xl relative">
@@ -60,19 +62,12 @@ export default function BridgeCard() {
           }
           headerNote={
             <div className="flex items-center gap-1 font-label-code-sm text-body-sm">
-              <span className="text-outline">Balance:</span>{' '}
-              <span className="text-on-surface font-medium">
-                {fromMeta.balance.toFixed(2)} {fromToken}
-              </span>{' '}
-              <button
-                className="text-tertiary-fixed ml-1 font-semibold hover:underline text-[11px]"
-                onClick={() => setAmount(String(fromMeta.balance))}
-              >
-                MAX
-              </button>
+
+              <span className="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>
+              <span>EXCHANGE</span>
             </div>
           }
-          usd={fromUsd}
+
           onTokenClick={swapTokens}
         />
 
@@ -93,7 +88,7 @@ export default function BridgeCard() {
               <span>Fast Finality (~38s)</span>
             </div>
           }
-          usd={toUsd}
+
           onTokenClick={swapTokens}
           heavyBadge
         />
@@ -109,6 +104,7 @@ export default function BridgeCard() {
           disabled={numericAmount <= 0 || bridgeState === 'pending'}
           onClick={handleBridge}
         />
+
       </div>
     </div>
   );
