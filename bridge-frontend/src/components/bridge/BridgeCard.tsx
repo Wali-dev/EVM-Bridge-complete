@@ -4,7 +4,7 @@ import AmountField from './AmountField';
 import BridgeAction from './BridgeAction';
 import SwapButton from './SwapButton';
 import TransactionSummary from './TransactionSummary';
-import { useApproveToken } from '../../hooks/useApproveToken';
+
 
 
 export default function BridgeCard() {

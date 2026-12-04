@@ -21,7 +21,7 @@ export function useBridge() {
   const rate = RATE[fromToken];
   const toAmount = numericAmount * rate;
 
-  const { approve, isPending, isConfirming, isSuccess, error } = useApproveToken(isCelo);
+  const { approve, isSuccess } = useApproveToken(isCelo);
   const { address } = useAccount();
 
 
@@ -49,16 +49,18 @@ export function useBridge() {
   useEffect(() => {
     if (!isSuccess) return;
 
+    if (!address) return;
+
     const redeem = async () => {
       const res = await redeemOnCelo(address, toAmount.toString());
 
-      if (res?.status === "success") {
+      if (res?.status === 200) {
         setBridgeState("done");
       }
     };
 
     redeem();
-  }, [isSuccess]);
+  }, [isSuccess, address, toAmount]);
 
   return {
     fromToken,

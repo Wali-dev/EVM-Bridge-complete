@@ -5,7 +5,7 @@ import BridgeCard from './components/bridge/BridgeCard';
 import { WagmiProvider } from 'wagmi';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { config } from './configs/config';
-import { useApproveToken } from './hooks/useApproveToken';
+
 
 const client = new QueryClient()
 

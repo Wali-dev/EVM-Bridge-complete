@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { formatUsd, type Token, type TokenMeta } from '../../lib/bridge';
+import { type Token, type TokenMeta } from '../../lib/bridge';
 import TokenBadge from './TokenBadge';
 
 type AmountFieldProps = {
@@ -8,7 +8,6 @@ type AmountFieldProps = {
   meta: TokenMeta;
   amount: ReactNode;
   headerNote: ReactNode;
-  usd: number;
   onTokenClick: () => void;
   heavyBadge?: boolean;
 };
